@@ -1,0 +1,9 @@
+# One entry per post you want to automate.
+# post_id: find via `python list_media.py`
+# keyword: case-insensitive substring match against comment text
+# link:    URL delivered by DM once the commenter follows you (your Cal.com booking link)
+flows:
+  - post_id: "REPLACE_ME"
+    keyword: "BOOK"
+    link: "https://cal.com/your-handle"
+    active: false

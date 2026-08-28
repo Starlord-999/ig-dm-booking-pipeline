@@ -1,0 +1,23 @@
+# Variations per message type. One is picked at random each send so replies
+# don't look copy-pasted. {username} and {link} are substituted at send time.
+
+comment_reply:
+  - "Sent to your DMs, {username}!"
+  - "Check your DMs 👋"
+  - "On its way to your inbox."
+
+private_reply_first_dm:
+  - "Hey {username}! Follow @{handle} and reply YES and I'll send the link over."
+  - "Almost there — follow @{handle}, then reply YES here."
+
+follow_required:
+  - "Just need you to follow @{handle} first, then reply YES."
+  - "One step left — follow @{handle} and I'll send it right over."
+
+follow_limit_reached:
+  - "Whenever you're ready to follow, just message me again."
+  - "No rush — follow @{handle} anytime and I'll pick this back up."
+
+link_delivery:
+  - "Here you go, {username}: {link}"
+  - "Here's the link: {link}"
