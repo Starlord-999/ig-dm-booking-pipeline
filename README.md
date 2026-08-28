@@ -1,6 +1,6 @@
 # ig-dm-booking-pipeline
 
-Self-hosted Instagram comment-to-DM automation, no SaaS subscription. Comment a keyword on a post → public reply + private DM → follow-gate → deliver a link (a [Cal.com](https://cal.com) booking link, or anything else).
+Self-hosted Instagram comment-to-DM automation, no SaaS subscription. Comment a keyword on a post → public reply + private DM → follow-gate → deliver a link (a Google Calendar appointment link, or anything else).
 
 Runs on a GitHub Actions cron. No server to host.
 
@@ -20,7 +20,7 @@ Both scripts read/write `state.json` so a comment or message is never double-han
 4. `pip install -r requirements.txt`
 5. `python check_token.py` — must print OK before continuing.
 6. `python list_media.py` to find the `post_id` for the post you want to automate.
-7. Fill in `flows.yaml`: `post_id`, `keyword`, `link` (your Cal.com booking URL), `active: true`.
+7. Fill in `flows.yaml`: `post_id`, `keyword`, `link` (your Google Calendar appointment schedule URL), `active: true`.
 8. Test locally: `python watch_comments.py` then `python watch_dms.py`.
 9. Push to GitHub, add `IG_USER_ID`, `IG_ACCESS_TOKEN`, `IG_HANDLE` as repo **Secrets** (Settings → Secrets → Actions). The `poll.yml` workflow runs both scripts every 5 minutes and commits `state.json` back.
 
@@ -31,6 +31,8 @@ Both scripts read/write `state.json` so a comment or message is never double-han
 - **Comment reply:** ≤300 chars, ≤4 hashtags, ≤1 URL, no all-caps.
 - Public repos get unlimited GitHub Actions minutes; private repos get 2,000 free minutes/month, which a 5-minute cron will exceed.
 
-## Booking + payment
+## Booking
 
-This bot only delivers a link. Point `link` in `flows.yaml` at a Cal.com event with Stripe connected for paid bookings — no separate checkout needed for a 1:1 offer.
+This bot only delivers a link. Point `link` in `flows.yaml` at a Google Calendar **appointment schedule** (calendar.google.com → Create → Appointment schedule → copy the public booking page link). No hosting, no database, no Docker or Vercel needed for the booking side.
+
+Free scheduling only for now — Google Calendar appointment pages don't support built-in paid checkout. If you add paid offers later, a Stripe Payment Link sent as a second message is the lazy option before building anything custom.
